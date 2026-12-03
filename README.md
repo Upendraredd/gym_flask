@@ -97,4 +97,34 @@ pytest
 
 ## Security note
 
-Use the `DATABASE_URL` environment variable for local credentials. Before publishing this project, remove the hard-coded database password from `app/config.py` and rotate that password if it is real or has been shared.
+Use `POSTGRES_PASSWORD` or `DATABASE_URL` for local credentials. Never put a real password in `app/config.py`, `.env.example`, or a Git commit.
+
+## Route and Tips
+
+After cloning the repository on another computer, create a virtual environment and install the dependencies:
+
+```powershell
+git clone https://github.com/Upendraredd/gym_flask.git
+cd gym_flask
+python -m venv .venv
+.\.venv\Scripts\Activate.ps1
+python -m pip install -r requirements.txt
+```
+
+To use an existing PostgreSQL database, set the password in the current terminal before starting the app:
+
+```powershell
+$env:POSTGRES_PASSWORD = "<your-postgres-password>"
+python seed.py
+python run.py
+```
+
+To use the local SQLite database instead, do not set `POSTGRES_PASSWORD` or `DATABASE_URL`. Run `python seed.py` once, then start the server with `python run.py`.
+
+Useful routes:
+
+| URL | Purpose |
+| --- | --- |
+| `http://127.0.0.1:5000/` | API status |
+| `http://127.0.0.1:5000/docs` | Interactive Swagger documentation |
+| `http://127.0.0.1:5000/registered-members` | Registered member list |
