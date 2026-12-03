@@ -14,7 +14,7 @@ A REST API for managing gym users, trainer assignments, and workout check-ins. I
 ## Requirements
 
 - Python 3.10 or later
-- PostgreSQL
+- PostgreSQL (optional; SQLite is used by default for local development)
 
 ## Setup
 
@@ -31,11 +31,18 @@ A REST API for managing gym users, trainer assignments, and workout check-ins. I
    pip install -r requirements.txt
    ```
 
-3. Set a PostgreSQL connection string. Do not commit database credentials.
+3. Optional: connect to PostgreSQL. Without this setting, the app uses a local SQLite database (`gym.db`). Do not commit database credentials.
 
    ```powershell
-   $env:DATABASE_URL = "postgresql+psycopg://<user>:<password>@localhost:5432/gym_db"
+   $env:POSTGRES_PASSWORD = "<your-password>"
+   # Optional values when different from the defaults:
+   # $env:POSTGRES_USER = "postgres"
+   # $env:POSTGRES_HOST = "localhost"
+   # $env:POSTGRES_PORT = "5432"
+   # $env:POSTGRES_DB = "gym_db"
    ```
+
+   Alternatively, set one complete `DATABASE_URL` value. Passwords are read only from environment variables and are never committed.
 
 4. Create the tables and add the sample trainer and student.
 
